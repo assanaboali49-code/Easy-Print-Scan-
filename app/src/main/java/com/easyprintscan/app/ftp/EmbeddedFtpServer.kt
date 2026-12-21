@@ -79,8 +79,7 @@ class EmbeddedFtpServer(
         var currentVirtualPath = "/"
 
         fun send(writer: PrintWriter, line: String) {
-            writer.print("$line
-")
+            writer.print("$line\r\n")
             writer.flush()
         }
 
@@ -163,7 +162,7 @@ class EmbeddedFtpServer(
 
                     "TYPE", "MODE", "STRU", "NOOP" -> send(writer, "200 OK")
 
-                    "PWD", "XPWD" -> send(writer, "257 "$currentVirtualPath" is current directory")
+                    "PWD", "XPWD" -> send(writer, "257 \"$currentVirtualPath\" is current directory")
 
                     "CWD", "XCWD" -> {
                         currentVirtualPath = if (arg.startsWith("/")) arg else "/$arg"
@@ -177,7 +176,7 @@ class EmbeddedFtpServer(
                     }
 
                     "MKD", "XMKD" -> {
-                        send(writer, "257 "${if (arg.startsWith("/")) arg else "/$arg"}" created")
+                        send(writer, "257 \"${if (arg.startsWith("/")) arg else "/$arg"}\" created")
                     }
 
                     "RMD", "XRMD" -> send(writer, "250 Directory removed")
@@ -287,12 +286,9 @@ class EmbeddedFtpServer(
                             val mlDf = SimpleDateFormat("yyyyMMddHHmmss", Locale.US)
                             files.forEach { f ->
                                 when (cmd) {
-                                    "NLST" -> listWriter.print("${f.name}
-")
-                                    "MLSD" -> listWriter.print("type=file;size=${f.length()};modify=${mlDf.format(Date(f.lastModified()))}; ${f.name}
-")
-                                    else -> listWriter.print("-rw-r--r-- 1 owner group ${f.length()} ${df.format(Date(f.lastModified()))} ${f.name}
-")
+                                    "NLST" -> listWriter.print("${f.name}\r\n")
+                                    "MLSD" -> listWriter.print("type=file;size=${f.length()};modify=${mlDf.format(Date(f.lastModified()))}; ${f.name}\r\n")
+                                    else -> listWriter.print("-rw-r--r-- 1 owner group ${f.length()} ${df.format(Date(f.lastModified()))} ${f.name}\r\n")
                                 }
                             }
                             listWriter.flush()
@@ -359,8 +355,8 @@ class EmbeddedFtpServer(
     }
 
     private fun extractSafeFileName(rawPath: String, forceUnique: Boolean): String {
-        val base = rawPath.replace("\", "/").substringAfterLast('/').trim()
-        val sanitized = base.replace(Regex("[\\/:*?"<>|]"), "_")
+        val base = rawPath.replace("\\", "/").substringAfterLast('/').trim()
+        val sanitized = base.replace(Regex("[\\\\/:*?\"<>|]"), "_")
         return if (sanitized.isBlank() || forceUnique) {
             val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
             if (sanitized.isBlank()) "scan_$stamp.pdf" else "scan_${stamp}_$sanitized"
