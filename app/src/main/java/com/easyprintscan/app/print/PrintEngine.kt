@@ -64,8 +64,7 @@ object PrintEngine {
                     val header = buildPjlHeader(options, pdfFile.name)
                     out.write(header.toByteArray(Charsets.US_ASCII))
                     streamFile(pdfFile, out)
-                    out.write("%-12345X@PJL EOJ
-%-12345X".toByteArray(Charsets.US_ASCII))
+                    out.write("\u001B%-12345X@PJL EOJ\r\n\u001B%-12345X".toByteArray(Charsets.US_ASCII))
                 } else {
                     // For no-PJL printers, send exact raw PDF stream once per copy
                     repeat(copies) { index ->
@@ -82,39 +81,27 @@ object PrintEngine {
     private fun buildPjlHeader(options: PrintJobOptions, jobName: String): String {
         val safeName = jobName.replace(Regex("[^A-Za-z0-9._-]"), "_").take(40)
         val sb = StringBuilder()
-        sb.append("%-12345X@PJL
-")
-        sb.append("@PJL JOB NAME="$safeName"
-")
-        sb.append("@PJL SET COPIES=${options.copies.coerceIn(1, 999)}
-")
-        sb.append("@PJL SET PAPER=${options.paperSize.pjlName}
-")
+        sb.append("\u001B%-12345X@PJL\r\n")
+        sb.append("@PJL JOB NAME=\"$safeName\"\r\n")
+        sb.append("@PJL SET COPIES=${options.copies.coerceIn(1, 999)}\r\n")
+        sb.append("@PJL SET PAPER=${options.paperSize.pjlName}\r\n")
         when (options.duplexMode) {
-            DuplexMode.SINGLE -> sb.append("@PJL SET DUPLEX=OFF
-")
+            DuplexMode.SINGLE -> sb.append("@PJL SET DUPLEX=OFF\r\n")
             DuplexMode.DUPLEX_LONG -> {
-                sb.append("@PJL SET DUPLEX=ON
-")
-                sb.append("@PJL SET BINDING=LONGEDGE
-")
+                sb.append("@PJL SET DUPLEX=ON\r\n")
+                sb.append("@PJL SET BINDING=LONGEDGE\r\n")
             }
             DuplexMode.DUPLEX_SHORT -> {
-                sb.append("@PJL SET DUPLEX=ON
-")
-                sb.append("@PJL SET BINDING=SHORTEDGE
-")
+                sb.append("@PJL SET DUPLEX=ON\r\n")
+                sb.append("@PJL SET BINDING=SHORTEDGE\r\n")
             }
         }
         when (options.colorMode) {
-            ColorMode.COLOR -> sb.append("@PJL SET RENDERMODE=COLOR
-")
-            ColorMode.MONO -> sb.append("@PJL SET RENDERMODE=GRAYSCALE
-")
+            ColorMode.COLOR -> sb.append("@PJL SET RENDERMODE=COLOR\r\n")
+            ColorMode.MONO -> sb.append("@PJL SET RENDERMODE=GRAYSCALE\r\n")
             ColorMode.AUTO -> Unit
         }
-        sb.append("@PJL ENTER LANGUAGE=PDF
-")
+        sb.append("@PJL ENTER LANGUAGE=PDF\r\n")
         return sb.toString()
     }
 
