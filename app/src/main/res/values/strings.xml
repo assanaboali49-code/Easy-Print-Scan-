@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Easy Print &amp; Scan</string>
+    <string name="tab_print">طباعة</string>
+    <string name="tab_scan">إسكان FTP</string>
+    <string name="tab_copy">تصوير</string>
+    <string name="notif_channel_name">خادم FTP للاستقبال</string>
+    <string name="notif_channel_desc">يبقي خادم استقبال ملفات الـ Scan يعمل في الخلفية</string>
+</resources>

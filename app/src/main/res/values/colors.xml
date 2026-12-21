@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="eps_primary">#1D4ED8</color>
+    <color name="eps_primary_dark">#1E3A8A</color>
+    <color name="eps_primary_container">#DBEAFE</color>
+    <color name="eps_on_primary">#FFFFFF</color>
+    <color name="eps_on_primary_container">#1E3A8A</color>
+
+    <color name="eps_secondary">#0F766E</color>
+    <color name="eps_secondary_container">#CCFBF1</color>
+
+    <color name="eps_bg">#F3F4F6</color>
+    <color name="eps_surface">#FFFFFF</color>
+    <color name="eps_surface_variant">#F9FAFB</color>
+    <color name="eps_stroke">#E5E7EB</color>
+
+    <color name="eps_text_primary">#111827</color>
+    <color name="eps_text_secondary">#4B5563</color>
+    <color name="eps_text_muted">#6B7280</color>
+
+    <color name="eps_success">#15803D</color>
+    <color name="eps_success_bg">#DCFCE7</color>
+    <color name="eps_warning">#B45309</color>
+    <color name="eps_warning_bg">#FEF3C7</color>
+    <color name="eps_danger">#B91C1C</color>
+    <color name="eps_danger_bg">#FEE2E2</color>
+    <color name="eps_status_bar">#111827</color>
+</resources>

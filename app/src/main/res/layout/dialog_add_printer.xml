@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <EditText
+        android:id="@+id/etPrinterName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="اسم الماكينة (مثال: Toshiba 3015 / Xerox C8070)"
+        android:inputType="text"
+        android:textColor="@color/eps_text_primary" />
+
+    <EditText
+        android:id="@+id/etPrinterIp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="عنوان IP (مثال: 192.168.1.143)"
+        android:inputType="textUri"
+        android:textColor="@color/eps_text_primary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="بروتوكول الطباعة الافتراضي"
+        android:textColor="@color/eps_text_secondary"
+        android:textSize="13sp" />
+
+    <Spinner
+        android:id="@+id/spNewPrinterProtocol"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="4dp"
+        android:background="@color/eps_surface_variant" />
+</LinearLayout>
