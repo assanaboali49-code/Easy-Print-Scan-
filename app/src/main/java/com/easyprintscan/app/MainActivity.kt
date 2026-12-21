@@ -454,14 +454,9 @@ class MainActivity : AppCompatActivity() {
         val cfg = prefs.getFtpConfig()
         val ip = NetworkUtils.getLocalIpv4Address()
         val text = if (cfg.anonymous) {
-            "IP: $ip
-Port: ${cfg.port}
-Auth: Anonymous"
+            "IP: $ip\nPort: ${cfg.port}\nAuth: Anonymous"
         } else {
-            "IP: $ip
-Port: ${cfg.port}
-User: ${cfg.username}
-Pass: ${cfg.password}"
+            "IP: $ip\nPort: ${cfg.port}\nUser: ${cfg.username}\nPass: ${cfg.password}"
         }
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("FTP Info", text))
