@@ -309,7 +309,7 @@
             </LinearLayout>
         </ScrollView>
 
-        <!-- SCAN (FTP SERVER) TAB -->
+        <!-- SCAN (DIRECT eSCL + FTP SERVER) TAB -->
         <LinearLayout
             android:id="@+id/sectionScan"
             android:layout_width="match_parent"
@@ -317,6 +317,89 @@
             android:orientation="vertical"
             android:padding="14dp"
             android:visibility="gone">
+
+            <!-- Direct Pull Scan (eSCL) Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:cardBackgroundColor="@color/eps_surface"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/eps_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="سحب مباشر من الموبايل (eSCL)"
+                        android:textColor="@color/eps_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgDirectScanSource"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbDirectPlaten"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:checked="true"
+                            android:text="زجاج"
+                            android:textColor="@color/eps_text_primary"
+                            android:textSize="12sp" />
+
+                        <RadioButton
+                            android:id="@+id/rbDirectFeeder"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="فيدر"
+                            android:textColor="@color/eps_text_primary"
+                            android:textSize="12sp" />
+
+                        <RadioButton
+                            android:id="@+id/rbDirectDuplex"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="وش وظهر"
+                            android:textColor="@color/eps_text_primary"
+                            android:textSize="12sp" />
+                    </RadioGroup>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDirectScanNow"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="6dp"
+                        android:text="سحب مباشر الآن"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/eps_primary"
+                        app:cornerRadius="10dp" />
+
+                    <TextView
+                        android:id="@+id/tvDirectScanStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="بدون تسجيل بروفايل FTP على المكنة"
+                        android:textColor="@color/eps_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
